@@ -2,7 +2,7 @@
 
 # DES.ART | Digital Creative Portfolio and Commission Website
 
-A personal portfolio and commission website for **DES.ART**, where I can showcase my creative works and offer services such as video editing, motion graphics, digital illustration, and graphic design.
+A personal portfolio and commission website for **DES.ART**, where I can showcase my digital artworks and offer services such as digital illustration and graphic design.
 
 This website is my project for **FT-LAB Activity 2: Website Proposal & Landing Page Development**.
 

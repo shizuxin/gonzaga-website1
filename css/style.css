@@ -1,17 +1,18 @@
 /*
   DES.ART - style.css (design file for index.html)
-  Simple dark green style from sakong green-haired girl artwork.
-  COLORS: #0E1A12 background | #16281B boxes | #F1F5EC text
-          #7FD24A leaf green (buttons, prices) | #B8C5B0 small text
+  Dark green glass style from my green-haired girl artwork.
+  COLORS: #06120A page | #0B3016 deep green (menu, boxes) | #F1F5EC text
+          #B6F55A lime (title) | #8FE63F + #7FD24A buttons, prices | #CFDAC8 small text
           #2A4030 lines | #D49A45 busy dates
   FONT: Poppins, then Arial if Poppins does not load.
 */
 
 /* ---------- Basic setup ---------- */
 * { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
 body {
-    background: linear-gradient(rgba(14, 26, 18, 0.8), rgba(14, 26, 18, 0.8)),
-    url("../images/bg-green.jpg") center / cover fixed #0E1A12;
+    background: linear-gradient(rgba(6, 18, 10, 0.55), rgba(6, 18, 10, 0.55)),
+    url("../designs2/images/new_background.png") center / cover fixed #06120A;
     margin: 0;
     color: #F1F5EC;
     font-family: Poppins, Arial, sans-serif;
@@ -24,29 +25,24 @@ ul, ol { list-style: none; margin: 0; padding: 0; }
 h2 { font-size: 32px; margin: 0 0 10px; }
 h3 { font-size: 18px; margin: 0; }
 /* Every section is centered, max width 1100px */
-section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
+section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; scroll-margin-top: 90px; }
 /* Small gray text under each section title */
-.intro, .lead, .about-text, .note, details p, .rates p { color: #B8C5B0; }
+.intro, .lead, .about-text, .note, details p, .rates p { color: #CFDAC8; }
 .intro { margin-bottom: 30px; }
 
 /* ---------- Header and menu ---------- */
 .site-header {
-    background: #16281B;
-    padding: 15px 20px;
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    flex-wrap: wrap;
-    position: sticky;
-    top: 0;
+    background: linear-gradient(90deg, #0B3016, #25752B);
+    width: min(1100px, calc(100% - 30px));
+    margin: 15px auto 0;
+    padding: 12px 28px;
+    border-radius: 50px;
+    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    position: sticky; top: 10px; z-index: 10;
 }
-.logo { font-size: 22px; font-weight: 700; text-decoration: none; }
-.site-header ul { display: flex; flex-wrap: wrap; gap: 18px; }
+.logo { font-size: 26px; font-weight: 700; text-decoration: none; color: #B6F55A; }
+.site-header ul { display: flex; flex-wrap: wrap; gap: 18px; text-transform: lowercase; }
 .site-header a { text-decoration: none; }
-/* "Book Now" in the menu looks like a button */
-.site-header .nav-cta { background: #7FD24A; color: #0E1A12; padding: 6px 16px; border-radius: 5px; }
-.site-header .nav-cta:hover { background: #9BE06A; }
-
 /* ---------- Buttons ---------- */
 .btn {
     display: inline-block;
@@ -54,27 +50,40 @@ section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
     color: #0E1A12;
     border: none;
     padding: 12px 26px;
-    border-radius: 5px;
+    border-radius: 30px;
     font: 600 16px Poppins, Arial, sans-serif;
     text-decoration: none;
     cursor: pointer;
 }
 .btn:hover { background: #9BE06A; color: #0E1A12; }
-/* Outlined button ("See my work") */
-.btn-ghost { background: none; color: #F1F5EC; border: 1px solid #7FD24A; }
-.btn-ghost:hover { background: #7FD24A; }
-.actions .btn { margin-right: 10px; }
-
 /* ---------- Home ---------- */
-.hero h1 { font-size: 46px; line-height: 1.2; margin: 0 0 20px; max-width: 700px; }
-.lead { max-width: 550px; margin-bottom: 25px; }
+/* Full-width hero. The side padding keeps the content inside 1100px. */
+/* The swirl and blobs are backgrounds, so they scroll away with the page. */
+.hero {
+    max-width: none; min-height: 600px;
+    padding: 70px max(20px, calc(50% - 550px)) 90px;
+    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
+    background: url("../designs2/images/design_2.png") right top / 380px no-repeat,
+                url("../designs2/images/design_1.png") left bottom / 340px no-repeat,
+                url("../designs2/images/Untitled_design.png") right bottom / 520px no-repeat,
+                url("../designs2/images/must_move_if_scrolled_bg2_not_blur.png") center top / 100% auto no-repeat;
+}
+.hero h1 { font-size: 46px; line-height: 1.2; margin: 0 0 20px; color: #B6F55A; text-shadow: 3px 3px 0 #0B3016, 0 0 20px rgba(182, 245, 90, 0.5); }
+.lead { padding: 20px 24px; border-radius: 28px; color: #F1F5EC; backdrop-filter: blur(6px); background: linear-gradient(135deg, rgba(11, 48, 22, 0.85), rgba(37, 117, 43, 0.8)); }
+/* Art card: blurred picture, the cut-out girl on top, vertical Book now button */
+.stage { position: relative; }
+.card { display: block; width: 100%; height: auto; }
+.girl { position: absolute; height: 108%; bottom: -4%; left: 22%; }
+.book { position: absolute; right: 6%; top: 12%; padding: 22px 13px; border-radius: 40px; background: #8FE63F; color: #0E1A12; font-weight: 700; text-decoration: none; writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.25em; text-transform: uppercase; }
+.book:hover { background: #B6F55A; color: #0E1A12; }
+.drag { grid-column: 1 / 3; justify-self: center; font-size: 14px; }
 
 /* ---------- Portfolio ---------- */
 .gallery-title { font-size: 22px; margin-bottom: 20px; }
 /* 3 columns so every picture keeps its full shape (no cropping) */
 .gallery-art { column-count: 3; column-gap: 20px; }
 .gallery-art a { display: block; margin-bottom: 20px; break-inside: avoid; }
-.gallery-art img { display: block; width: 100%; height: auto; border-radius: 4px; }
+.gallery-art img { display: block; width: 100%; height: auto; border-radius: 14px; }
 .gallery-art a:hover img { outline: 2px solid #7FD24A; }
 .more { margin-top: 30px; }
 
@@ -90,7 +99,7 @@ section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; }
 .price { color: #7FD24A; font-weight: 600; }
 
 /* ---------- Availability calendar ---------- */
-.calendar { max-width: 520px; background: #16281B; padding: 20px; border-radius: 8px; }
+.calendar { max-width: 520px; background: rgba(11, 48, 22, 0.75); backdrop-filter: blur(6px); padding: 20px; border-radius: 20px; }
 .calendar h3 { margin-bottom: 15px; }
 /* 7 columns, one for each day of the week */
 .days-head, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
@@ -131,7 +140,7 @@ details p { margin: 8px 0 0; }
 .note { margin-top: 20px; font-size: 14px; }
 
 /* ---------- Contact details ---------- */
-.contact-details { max-width: 750px; margin-bottom: 30px; background: #16281B; padding: 10px 20px; border-radius: 8px; }
+.contact-details { max-width: 750px; margin-bottom: 30px; background: rgba(11, 48, 22, 0.75); backdrop-filter: blur(6px); padding: 10px 20px; border-radius: 20px; }
 .contact-details li { padding: 10px 0; border-bottom: 1px solid #2A4030; }
 .contact-details li:last-child { border-bottom: none; }
 .contact-details .label { display: inline-block; width: 80px; color: #7FD24A; font-weight: 600; }
@@ -148,7 +157,7 @@ input, select, textarea {
     width: 100%;
     margin-top: 5px;
     padding: 10px;
-    background: #16281B;
+    background: rgba(11, 48, 22, 0.7);
     color: #F1F5EC;
     border: 1px solid #2A4030;
     border-radius: 5px;
@@ -177,10 +186,12 @@ input:focus, select:focus, textarea:focus { outline: 2px solid #7FD24A; }
 
 /* ---------- Phone view (screens 700px gamay or big) ---------- */
 @media (max-width: 700px) {
+  .hero { grid-template-columns: 1fr; }
   .hero h1 { font-size: 32px; }
+  .drag { grid-column: 1; }
   .gallery-art { column-count: 1; }
   .form { grid-template-columns: 1fr; }
   .wide { grid-column: 1 / 2; }
   .rates li { display: block; }
-  .site-header { position: static; }
+  .site-header { position: static; border-radius: 24px; }
 }
