@@ -212,3 +212,12 @@ html { scrollbar-color: #7FD24A #06120A; }
   .about-photo { max-width: none; }
   .site-footer { flex-direction: column; align-items: flex-start; overflow-wrap: anywhere; }
 }
+
+/* Phone and tablet: thin one-row header (logo + menu, swipeable if it is too long) */
+@media (max-width: 900px) {
+  .site-header { flex-wrap: nowrap; align-items: center; gap: 12px; padding: 8px 8px 8px 16px; border-radius: 30px; margin-top: 12px; }
+  .logo { font-size: 18px; flex: 0 0 auto; }
+  .site-header nav { flex: 1 1 auto; min-width: 0; }
+  .site-header ul { flex-wrap: nowrap; gap: 14px; overflow-x: auto; white-space: nowrap; font-size: 13px; padding: 6px 18px 6px 0; scrollbar-width: none; -webkit-overflow-scrolling: touch; -webkit-mask-image: linear-gradient(90deg, #000 88%, transparent); mask-image: linear-gradient(90deg, #000 88%, transparent); }
+  .site-header ul::-webkit-scrollbar { display: none; }
+}
