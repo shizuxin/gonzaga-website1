@@ -1,18 +1,9 @@
-/*
-  DES.ART - style.css (design file for index.html)
-  Dark green glass style from my green-haired girl artwork.
-  COLORS: #06120A page | #0B3016 deep green (menu, boxes) | #F1F5EC text
-          #B6F55A lime (title) | #8FE63F + #7FD24A buttons, prices | #CFDAC8 small text
-          #2A4030 lines | #D49A45 busy dates
-  FONT: Poppins, then Arial if Poppins does not load.
-*/
-
-/* ---------- Basic setup ---------- */
 * { box-sizing: border-box; }
 html { scroll-behavior: smooth; }
 body {
-    background: linear-gradient(rgba(6, 18, 10, 0.55), rgba(6, 18, 10, 0.55)),
-    url("../designs2/images/new_background.png") center / cover fixed #06120A;
+    background: url("../designs2/images/swirl.webp") center top / 100% auto no-repeat,
+    linear-gradient(rgba(6, 18, 10, 0.55), rgba(6, 18, 10, 0.55)) fixed,
+    url("../designs2/images/blur.jpg") center / cover fixed #06120A;
     margin: 0;
     color: #F1F5EC;
     font-family: Poppins, Arial, sans-serif;
@@ -22,28 +13,28 @@ body {
 a { color: #F1F5EC; }
 a:hover { color: #7FD24A; }
 ul, ol { list-style: none; margin: 0; padding: 0; }
-h2 { font-size: 32px; margin: 0 0 10px; }
+h2 { font-size: 36px; margin: 0 0 10px; color: #B6F55A; text-shadow: 3px 3px 0 #0B3016, 0 0 20px rgba(182, 245, 90, 0.5); }
 h3 { font-size: 18px; margin: 0; }
-/* Every section is centered, max width 1100px */
-section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; scroll-margin-top: 90px; }
-/* Small gray text under each section title */
+section {
+    position: relative; isolation: isolate; overflow: hidden;
+    padding: 70px max(5vw, calc(50% - 550px)) 90px; scroll-margin-top: 90px;
+}
 .intro, .lead, .about-text, .note, details p, .rates p { color: #CFDAC8; }
 .intro { margin-bottom: 30px; }
-
-/* ---------- Header and menu ---------- */
 .site-header {
     background: linear-gradient(90deg, #0B3016, #25752B);
-    width: min(1100px, calc(100% - 30px));
+    width: min(1100px, 92%);
     margin: 15px auto 0;
     padding: 12px 28px;
     border-radius: 50px;
-    display: flex; justify-content: space-between; align-items: center; flex-wrap: wrap;
+    display: flex; justify-content: flex-start; align-items: center; flex-wrap: wrap; gap: 40px;
     position: sticky; top: 10px; z-index: 10;
 }
 .logo { font-size: 26px; font-weight: 700; text-decoration: none; color: #B6F55A; }
-.site-header ul { display: flex; flex-wrap: wrap; gap: 18px; text-transform: lowercase; }
+.site-header ul { display: flex; flex-wrap: wrap; gap: 18px; }
 .site-header a { text-decoration: none; }
-/* ---------- Buttons ---------- */
+.site-header li a { text-decoration: underline; }
+.site-header li a:hover { color: #B6F55A; }
 .btn {
     display: inline-block;
     background: #7FD24A;
@@ -54,144 +45,140 @@ section { max-width: 1100px; margin: 0 auto; padding: 60px 20px; scroll-margin-t
     font: 600 16px Poppins, Arial, sans-serif;
     text-decoration: none;
     cursor: pointer;
+    transition: transform 0.2s, background 0.2s;
 }
-.btn:hover { background: #9BE06A; color: #0E1A12; }
-/* ---------- Home ---------- */
-/* Full-width hero. The side padding keeps the content inside 1100px. */
-/* The swirl and blobs are backgrounds, so they scroll away with the page. */
+.btn:hover { background: #9BE06A; color: #0E1A12; transform: translateY(-3px); }
 .hero {
-    max-width: none; min-height: 600px;
-    padding: 70px max(20px, calc(50% - 550px)) 90px;
-    display: grid; grid-template-columns: 1fr 1fr; gap: 40px; align-items: center;
-    background: url("../designs2/images/design_2.png") right top / 380px no-repeat,
-                url("../designs2/images/design_1.png") left bottom / 340px no-repeat,
-                url("../designs2/images/Untitled_design.png") right bottom / 520px no-repeat,
-                url("../designs2/images/must_move_if_scrolled_bg2_not_blur.png") center top / 100% auto no-repeat;
+    max-width: none; min-height: 100vh;
+    margin-top: -85px; padding: 115px max(5vw, calc(50% - 550px)) 70px;
+    display: grid; grid-template-columns: 1fr 1fr; grid-template-rows: 1fr; gap: 40px; align-items: center;
 }
-.hero h1 { font-size: 46px; line-height: 1.2; margin: 0 0 20px; color: #B6F55A; text-shadow: 3px 3px 0 #0B3016, 0 0 20px rgba(182, 245, 90, 0.5); }
-.lead { padding: 20px 24px; border-radius: 28px; color: #F1F5EC; backdrop-filter: blur(6px); background: linear-gradient(135deg, rgba(11, 48, 22, 0.85), rgba(37, 117, 43, 0.8)); }
-/* Art card: blurred picture, the cut-out girl on top, vertical Book now button */
+.hero h1 { font-size: clamp(30px, 4.4vw, 46px); line-height: 1.2; margin: 0 0 20px; color: #B6F55A; text-shadow: 3px 3px 0 #0B3016, 0 0 20px rgba(182, 245, 90, 0.5); }
+.lead { text-align: justify; padding: 20px 24px; border-radius: 28px; color: #F1F5EC; backdrop-filter: blur(6px); background: linear-gradient(135deg, rgba(11, 48, 22, 0.85), rgba(37, 117, 43, 0.8)); }
 .stage { position: relative; }
 .card { display: block; width: 100%; height: auto; }
-.girl { position: absolute; height: 108%; bottom: -4%; left: 22%; }
-.book { position: absolute; right: 6%; top: 12%; padding: 22px 13px; border-radius: 40px; background: #8FE63F; color: #0E1A12; font-weight: 700; text-decoration: none; writing-mode: vertical-rl; text-orientation: upright; letter-spacing: 0.25em; text-transform: uppercase; }
-.book:hover { background: #B6F55A; color: #0E1A12; }
-.drag { grid-column: 1 / 3; justify-self: center; font-size: 14px; }
-
-/* ---------- Portfolio ---------- */
-.gallery-title { font-size: 22px; margin-bottom: 20px; }
-/* 3 columns so every picture keeps its full shape (no cropping) */
+.girl { position: absolute; height: 103%; bottom: -6%; left: 27%; }
+.book {
+    position: absolute; right: 6%; top: 12%; bottom: 8%; padding: 0 13px;
+    display: flex; align-items: center; justify-content: center;
+    border-radius: 40px; background: #8FE63F; color: #0E1A12;
+    font-weight: 700; text-decoration: none; writing-mode: vertical-rl;
+    text-orientation: upright; letter-spacing: 0.4em; text-transform: uppercase;
+    transition: transform 0.2s, background 0.2s;
+}
+.book:hover { background: #B6F55A; color: #0E1A12; transform: translateY(-3px); }
+.hero::before, .hero::after { content: ""; position: absolute; inset: 0; z-index: -1; pointer-events: none; }
+.hero::before { background: url("../designs2/images/d1.webp") left -8vw top 5vw / 20vw no-repeat, url("../designs2/images/d3.webp") right -5vw bottom -5vw / 24vw no-repeat; }
+.hero::after { transform: scaleX(-1); background: url("../designs2/images/d1.webp") left -8vw top -5vw / 24vw no-repeat, url("../designs2/images/d3.webp") right -5vw bottom -5vw / 24vw no-repeat; }
+.rates, .steps, .faq, .form, .about-text { background: linear-gradient(135deg, rgba(11, 48, 22, 0.85), rgba(37, 117, 43, 0.8)); backdrop-filter: blur(6px); border-radius: 28px; padding: 14px 26px; }
+.form { padding: 26px; }
+.steps { max-width: 750px; }
+h2::after { content: ""; display: block; width: 70px; height: 5px; margin-top: 8px; border-radius: 5px; background: linear-gradient(90deg, #B6F55A, #25752B); }
+.gallery-title { color: #F1F5EC; font-size: 22px; margin: 40px 0 20px; }
+.gallery-title:first-of-type { margin-top: 0; }
 .gallery-art { column-count: 3; column-gap: 20px; }
 .gallery-art a { display: block; margin-bottom: 20px; break-inside: avoid; }
-.gallery-art img { display: block; width: 100%; height: auto; border-radius: 14px; }
-.gallery-art a:hover img { outline: 2px solid #7FD24A; }
+.gallery-art img { display: block; width: 100%; height: auto; border-radius: 14px; transition: transform 0.3s, box-shadow 0.3s; }
+.gallery-art a:hover img { transform: scale(1.03); box-shadow: 0 0 24px rgba(143, 230, 63, 0.5); outline: 2px solid #7FD24A; }
 .more { margin-top: 30px; }
-
-/* ---------- Services and rates ---------- */
-.rates li {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    padding: 18px 0;
-    border-bottom: 1px solid #2A4030;
-}
+.rates li { display: flex; justify-content: space-between; align-items: center; padding: 18px 10px; border-bottom: 1px solid #2A4030; border-radius: 12px; transition: background 0.2s; }
+.rates li:hover { background: rgba(182, 245, 90, 0.12); }
 .rates p { margin: 0; font-size: 14px; }
-.price { color: #7FD24A; font-weight: 600; }
-
-/* ---------- Availability calendar ---------- */
+.price { color: #7FD24A; font-weight: 600; background: rgba(127, 210, 74, 0.18); border-radius: 20px; padding: 4px 14px; white-space: nowrap; margin-left: 15px; }
 .calendar { max-width: 520px; background: rgba(11, 48, 22, 0.75); backdrop-filter: blur(6px); padding: 20px; border-radius: 20px; }
 .calendar h3 { margin-bottom: 15px; }
-/* 7 columns, one for each day of the week */
 .days-head, .days { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; }
 .days-head li { text-align: center; font-size: 14px; }
 .days li { height: 50px; line-height: 50px; text-align: center; border-radius: 5px; font-weight: 600; }
-/* The 3 date colors */
-.free { background: #F1F5EC; color: #0E1A12; }
-.busy { background: #D49A45; color: #0E1A12; }
+.free { background: #F1F5EC; color: #0E1A12; box-shadow: inset 0 -3px 0 #7FD24A; cursor: pointer; transition: transform 0.15s; }
+.busy { background: #D49A45; color: #0E1A12; background-image: repeating-linear-gradient(45deg, transparent 0 6px, rgba(14, 26, 18, 0.18) 6px 9px); cursor: pointer; transition: transform 0.15s; }
+.free:hover, .busy:hover { transform: scale(1.08); }
 .off { background: #0E1A12; color: #7C8F7E; text-decoration: line-through; }
 .days .blank { background: none; }
-/* Color guide under the calendar */
+.days .picked { outline: 3px solid #B6F55A; outline-offset: 2px; }
 .legend { display: flex; flex-wrap: wrap; gap: 20px; margin-top: 20px; font-size: 14px; }
 .key { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 6px; }
-
-/* ---------- Commission info ---------- */
 #commission-info h3 { margin: 30px 0 15px; }
 .steps { counter-reset: step; }
 .steps li { padding: 8px 0; }
-/* The number badges are added automatically */
 .steps li::before {
-    counter-increment: step;
-    content: counter(step);
-    display: inline-block;
-    width: 30px;
-    height: 30px;
-    line-height: 30px;
-    text-align: center;
-    border-radius: 50%;
-    background: #7FD24A;
-    color: #0E1A12;
-    font-weight: 600;
-    margin-right: 12px;
+    counter-increment: step; content: counter(step); display: inline-block;
+    width: 30px; height: 30px; line-height: 30px; text-align: center;
+    border-radius: 50%; background: #7FD24A; color: #0E1A12; font-weight: 600; margin-right: 12px;
 }
 .faq { max-width: 700px; }
 details { border-bottom: 1px solid #2A4030; padding: 14px 0; }
 summary { cursor: pointer; font-weight: 600; }
+summary:hover { color: #B6F55A; }
 details p { margin: 8px 0 0; }
 .note { margin-top: 20px; font-size: 14px; }
-
-/* ---------- Contact details ---------- */
 .contact-details { max-width: 750px; margin-bottom: 30px; background: rgba(11, 48, 22, 0.75); backdrop-filter: blur(6px); padding: 10px 20px; border-radius: 20px; }
 .contact-details li { padding: 10px 0; border-bottom: 1px solid #2A4030; }
 .contact-details li:last-child { border-bottom: none; }
 .contact-details .label { display: inline-block; width: 80px; color: #7FD24A; font-weight: 600; }
 .contact-details a { text-decoration: none; }
-
-/* ---------- Forms (booking and message) ---------- */
 .form { display: grid; grid-template-columns: 1fr 1fr; gap: 18px; max-width: 750px; }
 .form label { display: block; font-size: 14px; }
 .wide { grid-column: 1 / 3; }
-/* uses the full row */
 .form .btn { width: 220px; }
 input, select, textarea {
-    display: block;
-    width: 100%;
-    margin-top: 5px;
-    padding: 10px;
-    background: rgba(11, 48, 22, 0.7);
-    color: #F1F5EC;
-    border: 1px solid #2A4030;
-    border-radius: 5px;
-    font: 16px Poppins, Arial, sans-serif;
+    display: block; width: 100%; margin-top: 5px; padding: 10px;
+    background: rgba(11, 48, 22, 0.7); color: #F1F5EC;
+    border: 1px solid #2A4030; border-radius: 5px; font: 16px Poppins, Arial, sans-serif;
 }
 input:focus, select:focus, textarea:focus { outline: 2px solid #7FD24A; }
-
-/* ---------- About ---------- */
 .about-text { max-width: 600px; }
 .tools { display: flex; flex-wrap: wrap; gap: 10px; margin-top: 20px; }
 .tools li { border: 1px solid #2A4030; border-radius: 20px; padding: 5px 16px; }
-
-/* ---------- Footer ---------- */
 .site-footer {
-    display: flex;
-    justify-content: space-between;
-    align-items: flex-end;
-    flex-wrap: wrap;
-    gap: 15px;
-    padding: 25px 20px;
-    border-top: 1px solid #2A4030;
-    font-size: 14px;
+    display: flex; justify-content: space-between; align-items: flex-end; flex-wrap: wrap; gap: 15px;
+    padding: 25px 20px; border-top: 1px solid #2A4030; font-size: 14px;
 }
 .footer-info p { margin: 0 0 4px; }
 .footer-info .dev { font-weight: 600; }
-
-/* ---------- Phone view (screens 700px gamay or big) ---------- */
 @media (max-width: 700px) {
-  .hero { grid-template-columns: 1fr; }
-  .hero h1 { font-size: 32px; }
-  .drag { grid-column: 1; }
+  .hero { grid-template-columns: 1fr; margin-top: 0; padding-top: 30px; }
   .gallery-art { column-count: 1; }
   .form { grid-template-columns: 1fr; }
   .wide { grid-column: 1 / 2; }
   .rates li { display: block; }
-  .site-header { position: static; border-radius: 24px; }
+  .price { display: inline-block; margin: 8px 0 0; }
+  .site-header { position: static; border-radius: 24px; gap: 10px; }
 }
+html { scrollbar-color: #7FD24A #06120A; }
+::selection { background: #B6F55A; color: #0E1A12; }
+#bar { position: fixed; top: 0; left: 0; height: 4px; width: 0; z-index: 200; background: linear-gradient(90deg, #25752B, #B6F55A); }
+.site-header { backdrop-filter: blur(8px); border: 1px solid rgba(182, 245, 90, 0.3); box-shadow: 0 8px 30px rgba(0, 0, 0, 0.35); }
+.site-header li a.active { color: #B6F55A; text-decoration-thickness: 3px; }
+.cta { display: flex; gap: 12px; flex-wrap: wrap; margin-top: 20px; }
+.btn { box-shadow: 0 6px 20px rgba(127, 210, 74, 0.3); }
+.btn.ghost { background: transparent; color: #F1F5EC; border: 2px solid #B6F55A; box-shadow: none; padding: 10px 24px; }
+.btn.ghost:hover { background: #B6F55A; color: #0E1A12; }
+.rates, .steps, .faq, .form, .about-text, .calendar, .contact-details { border: 1px solid rgba(182, 245, 90, 0.22); box-shadow: 0 10px 40px rgba(0, 0, 0, 0.3); }
+.gallery-art a { position: relative; }
+.gallery-art a::after { content: "View on Facebook"; position: absolute; left: 10px; right: 10px; bottom: 10px; padding: 8px; border-radius: 12px; text-align: center; font-size: 14px; font-weight: 600; color: #0E1A12; background: #B6F55A; opacity: 0; transform: translateY(8px); transition: opacity 0.25s, transform 0.25s; pointer-events: none; }
+.gallery-art a:hover::after { opacity: 1; transform: none; }
+.site-footer { background: rgba(6, 18, 10, 0.7); backdrop-filter: blur(6px); }
+
+
+.fade.fade { opacity: 0; transition: opacity 0.8s ease, transform 0.8s ease, background 0.2s; }
+.fade.up { transform: translateY(30px); }
+.fade.left { transform: translateX(-40px); }
+.fade.right { transform: translateX(40px); }
+.fade.fade.show { opacity: 1; transform: translate(0, 0); }
+@keyframes floatAnimation { 0%, 100% { transform: translateY(0) rotate(0); } 50% { transform: translateY(-12px) rotate(1deg); } }
+.girl { animation: floatAnimation 4s ease-in-out infinite; }
+@media (prefers-reduced-motion: reduce) { .fade.fade { transform: none; } .girl { animation: none; } }
+.modal-overlay { position: fixed; inset: 0; z-index: 1000; background: rgba(6, 18, 10, 0.85); backdrop-filter: blur(8px); display: flex; align-items: center; justify-content: center; padding: 20px; opacity: 0; pointer-events: none; transition: opacity 0.4s ease; }
+.modal-overlay.active { opacity: 1; pointer-events: auto; }
+.modal-box { width: min(420px, 100%); padding: 36px 28px; text-align: center; border-radius: 28px; background: linear-gradient(135deg, #0B3016, #25752B); border: 2px solid #B6F55A; box-shadow: 0 0 40px rgba(182, 245, 90, 0.35); transform: scale(0.8); transition: transform 0.4s ease; }
+.modal-overlay.active .modal-box { transform: scale(1); }
+.modal-icon { width: 70px; height: 70px; border-radius: 50%; background: #8FE63F; color: #0E1A12; font-size: 2rem; font-weight: 700; display: flex; align-items: center; justify-content: center; margin: 0 auto 20px; box-shadow: 0 0 25px rgba(143, 230, 63, 0.6); }
+.modal-icon.error { background: #D49A45; box-shadow: 0 0 25px rgba(212, 154, 69, 0.6); }
+.modal-box h3 { font-size: 1.6rem; color: #B6F55A; margin-bottom: 10px; }
+.modal-box p { margin: 0 0 24px; }
+
+[hidden] { display: none !important; }
+.modal-icon.loading { background: transparent; box-shadow: none; border: 5px solid rgba(182, 245, 90, 0.25); border-top-color: #B6F55A; font-size: 0; animation: spin 1s linear infinite; }
+@keyframes spin { to { transform: rotate(360deg); } }
+.modal-box .btn { margin: 4px; }
