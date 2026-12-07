@@ -29,22 +29,22 @@ document.addEventListener("DOMContentLoaded", () => {
     document.getElementById("book").scrollIntoView({ behavior: "smooth" });
   }));
 
-  const modal = document.getElementById("popup");
-  const okButton = document.getElementById("ok");
+  const toast = document.getElementById("popup");
   const mail = document.getElementById("mail");
+  let hideTimer;
+  const close = () => toast.classList.remove("active");
   const state = (kind, title, text) => {
+    clearTimeout(hideTimer);
     const icon = document.getElementById("pi");
-    icon.className = "modal-icon " + kind;
+    icon.className = "toast-icon " + kind;
     icon.innerHTML = kind === "ok" ? "&#10003;" : kind === "error" ? "!" : "";
     document.getElementById("pt").textContent = title;
     document.getElementById("pm").textContent = text;
-    okButton.hidden = kind === "loading";
     mail.hidden = kind !== "error";
-    modal.classList.add("active");
+    toast.classList.add("active");
+    if (kind === "ok") hideTimer = setTimeout(close, 7000);
   };
-  const close = () => modal.classList.remove("active");
-  okButton.addEventListener("click", close);
-  modal.addEventListener("click", e => e.target === modal && close());
+  document.getElementById("ok").addEventListener("click", close);
   addEventListener("keydown", e => e.key === "Escape" && close());
 
   document.querySelectorAll(".form").forEach(form => form.addEventListener("submit", async e => {

@@ -29,7 +29,7 @@ Please note that submitting a booking request does not automatically confirm a c
 - **Book Now** – A form where clients can submit their commission details.
 - **Contact / Message Me** – Shows my contact information and a form for sending messages.
 - **About the Artist** – A short introduction about me, my photo, and the software I use.
-- **Extras** – A scroll progress bar, a menu that highlights the section you are reading, fade-in effects, and a pop-up message after sending a form.
+- **Extras** – A scroll progress bar, a menu that highlights the section you are reading, fade-in effects, and a small notification box at the side of the screen after sending a form.
 
 ## Folder Structure
 
@@ -111,12 +111,12 @@ For the overall appearance, I chose a dark green theme with glowing green accent
 - **Fade-in effects** – Sections slide in when you scroll to them.
 - **Progress bar and menu highlight** – The bar at the top shows how far you scrolled, and the menu marks the current section.
 - **Clickable calendar** – Clicking a date fills in the preferred start date in the booking form.
-- **Form sending** – Both forms send their messages to my email through FormSubmit, then show a pop-up. If sending fails, the pop-up shows a button to send the message with an email app instead.
+- **Form sending** – Both forms send their messages to my email through FormSubmit. The visitor stays on the same page, and a small notification box slides in at the side to say the request was sent. If sending fails, the box shows a button to send the message with an email app instead.
 
 ## Notes and Limitations
 
 - The first time a form is sent, FormSubmit sends an activation email to my inbox. I need to click the link in that email once. Until then, messages will not arrive.
-- The forms also have a backup: if the JavaScript file does not load, the form still posts to FormSubmit and does not show an error page.
+- If the JavaScript file does not load, the forms still post quietly to FormSubmit in a hidden frame, so the visitor is never taken to another page. The notification box will not show in that case.
 - The calendar is a fixed December 2026 sample and does not update by itself.
 - The prices and commission policies are sample information and can still be updated.
 
