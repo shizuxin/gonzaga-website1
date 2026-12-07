@@ -49,7 +49,7 @@ document.addEventListener("DOMContentLoaded", () => {
 
   document.querySelectorAll(".form").forEach(form => form.addEventListener("submit", async e => {
     e.preventDefault();
-    const data = Object.fromEntries(new FormData(form));
+    const data = Object.fromEntries([...new FormData(form)].filter(([key]) => !key.startsWith("_")));
     const isRequest = !!form.closest("#book");
     const subject = (isRequest ? "Commission request from " : "Message from ") + data.name;
     mail.href = "mailto:shizuxin1@gmail.com?subject=" + encodeURIComponent(subject) + "&body=" + encodeURIComponent(Object.entries(data).map(([k, v]) => k + ": " + v).join("\n"));

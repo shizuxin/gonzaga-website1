@@ -2,11 +2,11 @@
 
 # DES.ART | Digital Creative Portfolio and Commission Website
 
-A personal portfolio and commission website for **DES.ART**, where I can showcase my digital artworks and offer services such as digital illustration and graphic design.
+A personal portfolio and commission website for **DES.ART**, where I can showcase my digital artworks and offer services such as digital illustration, graphic design, and photo editing.
 
 This website is my project for **FT-LAB Activity 2: Website Proposal & Landing Page Development**.
 
-**Status:** Draft / Front-end Prototype  
+**Status:** Front-end website (the forms send through FormSubmit)  
 **Target Completion:** November 30, 2026
 
 ---
@@ -21,14 +21,15 @@ Please note that submitting a booking request does not automatically confirm a c
 
 ## Website Features
 
-- **Home** – Introduces DES.ART with a short description and buttons that lead to the booking form and the portfolio.
-- **Portfolio** – Shows a collection of 13 digital artworks that open in full size when clicked, with a link to my Facebook page for more samples.
-- **Services & Rates** – Lists the seven services I offer, including their starting prices in Philippine pesos.
-- **Availability** – Displays a December 2026 calendar showing which dates are available, busy, or unavailable.
-- **Commission Info** – Explains the commission process through five steps and includes frequently asked questions.
-- **Book Now** – Contains a form where clients can submit their commission details.
-- **Contact / Message Me** – Shows my contact information and provides a form for sending messages.
-- **About the Creator** – Includes a short introduction about me and the software I use for my creative works.
+- **Home** – Introduces DES.ART with a short description, a "See rates" button, a "View artworks" button, and a "Book now" tab.
+- **Artworks** – Shows 18 works in three groups: 13 digital artworks, 2 graphic designs, and 3 photo edits. Clicking any piece opens my Facebook page, where visitors can see more of my work.
+- **Services & Rates** – Lists seven services and three add-ons, with their starting prices in Philippine pesos.
+- **Availability** – Displays a December 2026 calendar showing which dates are open, busy, or closed. Clicking an open or busy date fills in the start date in the booking form.
+- **Commission Information** – Explains the commission process in six steps and answers frequently asked questions.
+- **Book Now** – A form where clients can submit their commission details.
+- **Contact / Message Me** – Shows my contact information and a form for sending messages.
+- **About the Artist** – A short introduction about me, my photo, and the software I use.
+- **Extras** – A scroll progress bar, a menu that highlights the section you are reading, fade-in effects, and a pop-up message after sending a form.
 
 ## Folder Structure
 
@@ -37,48 +38,58 @@ gonzaga-website/
 ├── index.html
 ├── css/
 │   └── style.css
+├── js/
+│   └── script.js
 ├── images/
-│   ├── bg-green.jpg
-│   ├── digital-art-01.jpg
-│   ├── digital-art-02.jpg
-│   └── ... digital-art-13.jpg
+│   ├── digital-art-01.jpg ... digital-art-13.jpg
+│   ├── graphic-01.jpg, graphic-02.jpg
+│   └── photo-01.jpg ... photo-03.jpg
+├── designs2/
+│   └── images/
+│       └── blur.jpg, swirl.webp, card.webp, girl.webp, d1.webp, d2.webp, d3.webp
 └── README.md
 ```
 
 - `index.html` – Contains the main content and structure of the website.
-- `css/style.css` – Handles the website's colors, fonts, spacing, and overall layout.
-- `images/` – Contains the background image and the digital artworks used in the website.
+- `css/style.css` – Handles the colors, fonts, spacing, and layout.
+- `js/script.js` – Handles the fade-in effects, the clickable calendar, the menu highlight, and sending the forms.
+- `images/` – Contains the artworks shown in the Artworks section.
+- `designs2/images/` – Contains the background and design pictures used in the Home section and page background.
 - `README.md` – Contains the project information and instructions.
 
 ## How to Run the Website
 
 1. Download or clone the project from its repository.
 2. Open the project folder.
-3. Find and open `index.html` using Google Chrome or Microsoft Edge.
-4. If you're using Visual Studio Code, you can also right-click `index.html` and select **Open with Live Server**.
-5. Make sure the `css` and `images` folders stay in the same location as `index.html`. Otherwise, some styles and images may not display properly.
+3. In Visual Studio Code, right-click `index.html` and select **Open with Live Server**. You can also upload the folder to a web host such as GitHub Pages.
+4. Keep the `css`, `js`, `images`, and `designs2` folders in the same place as `index.html`. Otherwise, some styles, images, or features may not work.
+5. The forms need a web server to send messages. They may not send if you open `index.html` by double-clicking it.
 
 ## Tools and Technologies Used
 
 - Visual Studio Code – for writing and editing the code.
 - HTML – for the structure and content of the website.
 - CSS – for the design and layout.
+- JavaScript – for the effects, the clickable calendar, and the forms.
+- FormSubmit – a free service that sends the form messages to my email.
 - Git and GitHub – for version control and project storage.
 - Google Chrome – for testing and checking the website.
 
 ## Design and Color Scheme
 
-For the overall appearance, I chose a dark green theme with a clean and minimal style. The colors come from my green-haired girl artwork, and I wanted the website to look modern while still matching the style of my digital artworks and creative projects.
+For the overall appearance, I chose a dark green theme with glowing green accents. The colors come from my green-haired girl artwork, and I wanted the website to look modern while still matching the style of my digital artworks.
 
-| Color       | Hex Code  | Purpose                                      |
-| ----------- | --------- | -------------------------------------------- |
-| Dark green  | `#0E1A12` | Main background                              |
-| Forest green| `#16281B` | Header, calendar, contact box, and form fields |
-| Leaf green  | `#7FD24A` | Buttons, step numbers, and prices            |
-| Soft cream  | `#F1F5EC` | Main text                                    |
-| Sage gray   | `#B8C5B0` | Small and descriptive text                   |
-| Moss        | `#2A4030` | Lines and borders                            |
-| Amber       | `#D49A45` | Busy dates on the calendar                   |
+| Color        | Hex Code  | Purpose                                         |
+| ------------ | --------- | ----------------------------------------------- |
+| Night green  | `#06120A` | Page background                                 |
+| Deep green   | `#0B3016` | Header, boxes, and the start of the gradients   |
+| Forest green | `#25752B` | End of the header and box gradients             |
+| Lime         | `#B6F55A` | Headings, hover colors, and the progress bar    |
+| Leaf green   | `#7FD24A` | Buttons, step numbers, and prices               |
+| Soft cream   | `#F1F5EC` | Main text                                       |
+| Sage gray    | `#CFDAC8` | Small and descriptive text                      |
+| Moss         | `#2A4030` | Lines and borders                               |
+| Amber        | `#D49A45` | Busy dates on the calendar                      |
 
 **Fonts:**
 
@@ -87,22 +98,27 @@ For the overall appearance, I chose a dark green theme with a clean and minimal 
 
 ## CSS Techniques Used
 
-While developing the website, I used different CSS techniques to organize the content and make the layout easier to manage.
-
-- **CSS Grid** – Used for the calendar and the forms.
-- **CSS Columns** – Used to arrange the portfolio gallery.
-- **CSS Counters** – Used to automatically number the steps in the Commission Info section.
+- **CSS Grid** – Used for the Home section, the calendar, and the forms.
+- **CSS Columns** – Used to arrange the artwork gallery.
+- **CSS Counters** – Used to automatically number the steps in the Commission Information section.
 - **HTML `<details>` element** – Used for the FAQ section so visitors can click and expand the answers.
-- **Media Queries** – Used to adjust the website layout for smaller screens, particularly mobile devices with a screen width of 700px and below.
+- **Gradients and `backdrop-filter`** – Used for the glass-like boxes and the header.
+- **Animations and transitions** – Used for the floating girl picture, the fade-in effects, and the hover effects.
+- **Media Queries** – Used to adjust the layout for tablets (900px and below) and phones (700px and below).
+
+## JavaScript Features
+
+- **Fade-in effects** – Sections slide in when you scroll to them.
+- **Progress bar and menu highlight** – The bar at the top shows how far you scrolled, and the menu marks the current section.
+- **Clickable calendar** – Clicking a date fills in the preferred start date in the booking form.
+- **Form sending** – Both forms send their messages to my email through FormSubmit, then show a pop-up. If sending fails, the pop-up shows a button to send the message with an email app instead.
 
 ## Notes and Limitations
 
-There are still some things that need to be improved in this version of the website.
-
-- The website is currently front-end only. The booking and message forms are available visually, but they do not send or store submitted information yet.
-- A backend, database, or external form service will be needed to make the forms fully functional.
-- Some JavaScript features, such as clickable calendar dates, were included in the original plan but have not been implemented yet.
-- The prices and commission policies currently displayed are sample information and can still be updated.
+- The first time a form is sent, FormSubmit sends an activation email to my inbox. I need to click the link in that email once. Until then, messages will not arrive.
+- The forms also have a backup: if the JavaScript file does not load, the form still posts to FormSubmit and does not show an error page.
+- The calendar is a fixed December 2026 sample and does not update by itself.
+- The prices and commission policies are sample information and can still be updated.
 
 ## Developer Information
 
