@@ -6,7 +6,7 @@ A personal portfolio and commission website for **DES.ART**, where I can showcas
 
 This website is my project for **FT-LAB Activity 2: Website Proposal & Landing Page Development**.
 
-**Status:** Front-end website (the forms send through FormSubmit)  
+**Status:** Front-end only website (no backend; the forms only forward messages to my email through FormSubmit)  
 **Target Completion:** November 30, 2026
 
 ---
@@ -15,9 +15,9 @@ This website is my project for **FT-LAB Activity 2: Website Proposal & Landing P
 
 DES.ART is a personal creative website where visitors can view my artworks, check the services I offer, and see their starting prices. It also includes an availability calendar where clients can check my schedule before sending a commission request.
 
-The website is also designed to make it easier for interested clients to contact me. They can use the booking form to submit their requests or the message form to send inquiries.
+The website is also designed to make it easier for interested clients to contact me. They can use the booking form to send their commission details or the message form to send inquiries.
 
-Please note that submitting a booking request does not automatically confirm a commission. I still need to review and approve the request first.
+Please note that this website has no backend. Submitting the booking form does not save, process, or confirm a commission, and the website does not return any booking result or status. The form only forwards the details to my email, and I reply to the client personally after reviewing the request.
 
 ## Website Features
 
@@ -26,7 +26,7 @@ Please note that submitting a booking request does not automatically confirm a c
 - **Services & Rates** – Lists seven services and three add-ons, with their starting prices in Philippine pesos.
 - **Availability** – Displays a December 2026 calendar showing which dates are open, busy, or closed. Clicking an open or busy date fills in the start date in the booking form.
 - **Commission Information** – Explains the commission process in six steps and answers frequently asked questions.
-- **Book Now** – A form where clients can submit their commission details.
+- **Book Now** – A form where clients can fill in their commission details. The details are forwarded to my email only; the website does not store the request or return a confirmation.
 - **Contact / Message Me** – Shows my contact information and a form for sending messages.
 - **About the Artist** – A short introduction about me, my photo, and the software I use.
 - **Extras** – A scroll progress bar, a menu that highlights the section you are reading, fade-in effects, and a small notification box at the side of the screen after sending a form.
@@ -63,7 +63,7 @@ gonzaga-website/
 2. Open the project folder.
 3. In Visual Studio Code, right-click `index.html` and select **Open with Live Server**. You can also upload the folder to a web host such as GitHub Pages.
 4. Keep the `css`, `js`, `images`, and `designs2` folders in the same place as `index.html`. Otherwise, some styles, images, or features may not work.
-5. The forms need a web server to send messages. They may not send if you open `index.html` by double-clicking it.
+5. The forms need a web server to forward messages. They may not send if you open `index.html` by double-clicking it.
 
 ## Tools and Technologies Used
 
@@ -71,7 +71,7 @@ gonzaga-website/
 - HTML – for the structure and content of the website.
 - CSS – for the design and layout.
 - JavaScript – for the effects, the clickable calendar, and the forms.
-- FormSubmit – a free service that sends the form messages to my email.
+- FormSubmit – a free service that forwards the form messages to my email (it is not a backend and does not store or confirm anything).
 - Git and GitHub – for version control and project storage.
 - Google Chrome – for testing and checking the website.
 
@@ -111,13 +111,14 @@ For the overall appearance, I chose a dark green theme with glowing green accent
 - **Fade-in effects** – Sections slide in when you scroll to them.
 - **Progress bar and menu highlight** – The bar at the top shows how far you scrolled, and the menu marks the current section.
 - **Clickable calendar** – Clicking a date fills in the preferred start date in the booking form.
-- **Form sending** – Both forms send their messages to my email through FormSubmit. The visitor stays on the same page, and a small notification box slides in at the side to say the request was sent. If sending fails, the box shows a button to send the message with an email app instead.
+- **Form sending** – Both forms forward their messages to my email through FormSubmit. The visitor stays on the same page, and a small notification box slides in at the side to say the message was sent to my email. This does not mean the commission is booked or approved, since there is no backend to record it. If sending fails, the box shows a button to send the message with an email app instead.
 
 ## Notes and Limitations
 
+- The website has no backend or database. Commission requests are not saved, tracked, or confirmed by the website, and no booking result is returned after submitting. All confirmations are done personally through email or Facebook.
 - The first time a form is sent, FormSubmit sends an activation email to my inbox. I need to click the link in that email once. Until then, messages will not arrive.
 - If the JavaScript file does not load, the forms still post quietly to FormSubmit in a hidden frame, so the visitor is never taken to another page. The notification box will not show in that case.
-- The calendar is a fixed December 2026 sample and does not update by itself.
+- The calendar is a fixed December 2026 sample and does not update by itself, and booking a date does not mark it as taken.
 - The prices and commission policies are sample information and can still be updated.
 
 ## Developer Information
